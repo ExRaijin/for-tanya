@@ -1,0 +1,1171 @@
+/* ============================
+   OPERATION TANYA
+   Sprint 1
+============================ */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:"Poppins",sans-serif;
+
+    background:#08111f;
+
+    color:white;
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+}
+
+/* ============================
+   BACKGROUND
+============================ */
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,.9) 1px,transparent 2px),
+    radial-gradient(circle at 70% 40%,rgba(255,255,255,.7) 1px,transparent 2px),
+    radial-gradient(circle at 35% 80%,rgba(255,255,255,.8) 2px,transparent 3px),
+    radial-gradient(circle at 90% 10%,rgba(255,255,255,.6) 1px,transparent 2px),
+    radial-gradient(circle at 55% 60%,rgba(255,255,255,.7) 1px,transparent 2px);
+
+    background-size:300px 300px;
+
+    animation:starsMove 35s linear infinite;
+
+    z-index:-1;
+
+}
+
+@keyframes starsMove{
+
+from{
+
+background-position:0 0;
+
+}
+
+to{
+
+background-position:300px 300px;
+
+}
+
+}
+
+/* ============================
+   INTRO
+============================ */
+
+#intro{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+}
+
+.intro-card{
+
+width:min(550px,95%);
+
+padding:50px;
+
+border-radius:28px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(16px);
+
+text-align:center;
+
+box-shadow:
+
+0 20px 60px rgba(0,0,0,.45);
+
+border:1px solid rgba(255,255,255,.12);
+
+}
+
+.intro-card h1{
+
+font-family:"Caveat",cursive;
+
+font-size:4rem;
+
+margin-bottom:20px;
+
+}
+
+.intro-card p{
+
+font-size:1.15rem;
+
+line-height:1.8;
+
+opacity:.9;
+
+margin-bottom:35px;
+
+}
+
+/* ============================
+   BUTTON
+============================ */
+
+#startButton{
+
+background:#ff5c8a;
+
+border:none;
+
+padding:18px 42px;
+
+border-radius:999px;
+
+font-size:1rem;
+
+font-weight:600;
+
+cursor:pointer;
+
+color:white;
+
+transition:.35s;
+
+box-shadow:
+
+0 0 25px rgba(255,92,138,.45);
+
+}
+
+#startButton:hover{
+
+transform:translateY(-4px) scale(1.05);
+
+background:#ff7aa3;
+
+box-shadow:
+
+0 0 40px rgba(255,92,138,.8);
+
+}
+
+/* ============================
+   WEBSITE
+============================ */
+
+#website{
+
+display:none;
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+/* ============================
+   HERO
+============================ */
+
+.hero{
+
+padding:120px 20px;
+
+text-align:center;
+
+}
+
+.hero h1{
+
+font-family:"Caveat",cursive;
+
+font-size:4.5rem;
+
+margin-bottom:15px;
+
+}
+
+.hero p{
+
+font-size:1.2rem;
+
+opacity:.8;
+
+}
+
+/* ============================
+   MOBILE
+============================ */
+
+@media(max-width:700px){
+
+.intro-card{
+
+padding:35px;
+
+}
+
+.intro-card h1{
+
+font-size:3rem;
+
+}
+
+.hero h1{
+
+font-size:3rem;
+
+}
+
+}
+#intro{
+
+transition:1s;
+
+}
+
+#website{
+
+display:none;
+
+animation:fadeIn 1.5s ease;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+/*========================================
+            SCRAPBOOK BOOK
+========================================*/
+
+#bookScene{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:60px 20px;
+
+}
+
+#book{
+
+    position:relative;
+
+    width:900px;
+
+    height:620px;
+
+    perspective:1800px;
+
+}
+
+/*--------------------------
+    COVER
+--------------------------*/
+
+.book-cover{
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(145deg,#6b3b22,#4b2615);
+
+    border-radius:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    color:white;
+
+    box-shadow:
+    0 30px 70px rgba(0,0,0,.55);
+
+    border:3px solid rgba(255,255,255,.08);
+
+    transition:1s;
+
+    transform-origin:left;
+
+    z-index:5;
+
+    backface-visibility: hidden;
+-webkit-backface-visibility: hidden;
+
+}
+
+.book-cover h1{
+
+    font-family:"Caveat",cursive;
+
+    font-size:3.2rem;
+
+    margin-bottom:18px;
+
+}
+
+.book-cover p{
+
+    opacity:.8;
+
+}
+
+/* Gold line */
+
+.book-cover::after{
+
+content:"";
+
+position:absolute;
+
+width:78%;
+
+height:2px;
+
+background:rgba(255,220,120,.55);
+
+bottom:95px;
+
+}
+
+/*--------------------------
+ PAGE
+--------------------------*/
+.book-page{
+
+    position:absolute;
+    inset:0;
+
+    background:
+linear-gradient(rgba(255,255,255,.65), rgba(255,255,255,.65)),
+repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,.015) 0px,
+    rgba(0,0,0,.015) 1px,
+    transparent 1px,
+    transparent 5px
+),
+#fffaf0;
+
+    border-radius:18px;
+
+    display:grid;
+    grid-template-columns:45% 55%;
+
+    overflow:hidden;
+
+   box-shadow:
+0 20px 50px rgba(0,0,0,.3),
+inset 0 0 30px rgba(0,0,0,.05);
+
+}
+.book-page::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:45%;
+
+    top:0;
+
+    width:14px;
+
+    height:100%;
+
+    transform:translateX(-50%);
+
+    background:linear-gradient(
+        to right,
+        rgba(0,0,0,.18),
+        rgba(255,255,255,.12),
+        rgba(0,0,0,.18)
+    );
+
+    z-index:2;
+
+    pointer-events:none;
+
+}
+.book-page::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:.08;
+
+    pointer-events:none;
+
+    background-image:
+    radial-gradient(circle, rgba(0,0,0,.12) 1px, transparent 1px);
+
+    background-size:18px 18px;
+
+}
+
+
+.book-page h2{
+
+font-family:"Caveat",cursive;
+
+font-size:3rem;
+
+margin-bottom:25px;
+
+color:#b44b6a;
+
+}
+
+.placeholder{
+
+line-height:1.9;
+
+font-size:1.08rem;
+
+}
+
+/*--------------------------
+Floating animation
+--------------------------*/
+
+#book{
+
+animation:floatBook 5s ease-in-out infinite;
+
+}
+
+@keyframes floatBook{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+/*--------------------------
+Opened book
+--------------------------*/
+
+#book.open .book-cover{
+
+transform:rotateY(-160deg);
+
+}
+
+/*--------------------------
+Scrollbar
+--------------------------*/
+
+.book-page::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+.book-page::-webkit-scrollbar-thumb{
+
+background:#d3b98b;
+
+border-radius:100px;
+
+}
+/*==========================
+TYPEWRITER
+==========================*/
+
+#letterText{
+
+    white-space:pre-wrap;
+
+    line-height:2;
+
+    font-size:1.08rem;
+
+    min-height:260px;
+
+}
+
+#cursor{
+
+    display:inline-block;
+
+    font-size:1.2rem;
+
+    animation:blink .8s infinite;
+
+    color:#b44b6a;
+
+}
+
+@keyframes blink{
+
+0%,50%{
+
+opacity:1;
+
+}
+
+51%,100%{
+
+opacity:0;
+
+}
+
+}
+/*==========================
+PAGE HEADER
+==========================*/
+
+.pageHeader{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:flex-start;
+
+gap:30px;
+
+margin-bottom:30px;
+
+}
+
+.polaroid{
+
+    width:190px;
+
+    max-width:100%;
+
+    background:white;
+
+    padding:12px 12px 20px;
+
+    border-radius:4px;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.22);
+
+    transform:rotate(4deg);
+
+    transition:
+transform .35s ease,
+box-shadow .35s ease;
+
+    position:relative;
+
+}
+.polaroid::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:70px;
+
+    height:22px;
+
+    background:rgba(255,240,170,.65);
+
+    top:-10px;
+
+    left:50%;
+
+    transform:translateX(-50%) rotate(-2deg);
+
+    border-radius:3px;
+
+}
+.polaroid:hover{
+
+    transform:
+        translateY(-8px)
+        rotate(-2deg)
+        scale(1.03);
+
+    box-shadow:
+        0 22px 40px rgba(0,0,0,.28);
+
+}
+.polaroid img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+    display:block;
+
+    border-radius:4px;
+
+}
+
+.polaroid span{
+
+display:block;
+
+margin-top:10px;
+
+font-family:"Caveat",cursive;
+
+font-size:1.4rem;
+
+text-align:center;
+
+color:#555;
+
+}
+/*==================================
+SCRAPBOOK TAPE
+==================================*/
+
+.tape{
+
+    position:absolute;
+
+    width:80px;
+
+    height:24px;
+
+    background:rgba(255,248,180,.55);
+
+    border:1px solid rgba(255,255,255,.6);
+
+    backdrop-filter:blur(2px);
+
+    box-shadow:0 2px 5px rgba(0,0,0,.15);
+
+    transform:rotate(-8deg);
+
+    z-index:5;
+
+}
+.tape.top{
+
+    top:-12px;
+
+    left:50%;
+
+    transform:translateX(-50%) rotate(-6deg);
+
+}
+
+.tape.left{
+
+    top:30px;
+
+    left:-25px;
+
+    transform:rotate(-25deg);
+
+}
+
+.tape.right{
+
+    top:30px;
+
+    right:-25px;
+
+    transform:rotate(25deg);
+
+}
+
+/*==================================
+PAGE CONTENT
+==================================*/
+
+#pageContent{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    white-space:pre-wrap;
+
+    line-height:1.9;
+
+    padding-right:10px;
+
+}
+/*==============================
+OPEN BOOK LAYOUT
+==============================*/
+
+.leftPage{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+
+    border-right:2px solid rgba(0,0,0,.08);
+
+    overflow:hidden;
+
+}
+
+.rightPage{
+
+    display:flex;
+
+    flex-direction:column;
+
+    padding:35px;
+
+    min-height:0;
+
+    overflow:hidden;
+
+}
+
+#pageTitle{
+
+    font-family:"Caveat",cursive;
+
+    font-size:3rem;
+
+    color:#b44b6a;
+
+    margin-bottom:25px;
+
+}
+
+#pageBody{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    min-height:0;
+
+    padding-right:8px;
+
+}
+
+#pageMedia{
+
+    width:100%;
+
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+}
+
+.bookNavigation{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:20px;
+}
+#typingText,
+.placeholder{
+
+    color:#2f2f2f;
+
+    white-space:pre-wrap;
+
+    line-height:1.8;
+
+    font-size:1rem;
+
+}
+/*==================================
+PAGE FLIP
+==================================*/
+
+.rightPage{
+
+    transform-origin:left center;
+
+    transition:transform .4s ease, opacity .4s ease;
+
+}
+
+.rightPage.flipping{
+
+    transform:rotateY(-90deg);
+
+    opacity:0;
+
+}
+/*==================================
+SCRAPBOOK TAPE
+==================================*/
+
+.tape{
+
+    position:absolute;
+
+    width:70px;
+
+    height:20px;
+
+    background:rgba(255,245,180,.7);
+
+    transform:rotate(-8deg);
+
+    border-radius:3px;
+
+    opacity:.9;
+
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
+
+}
+
+.tape.top{
+
+    top:20px;
+
+    left:50%;
+
+    transform:translateX(-50%) rotate(-8deg);
+
+}
+
+.tape.corner{
+
+    top:15px;
+
+    right:20px;
+
+    transform:rotate(35deg);
+
+}
+/*==================================
+PRESSED FLOWER
+==================================*/
+
+.flower{
+
+    position:absolute;
+
+    left:30px;
+
+    bottom:30px;
+
+    font-size:2rem;
+
+    transform:rotate(-20deg);
+
+    opacity:.85;
+
+    pointer-events:none;
+
+    animation:flowerFloat 5s ease-in-out infinite;
+
+}
+
+@keyframes flowerFloat{
+
+0%,100%{
+
+    transform:rotate(-20deg) translateY(0px);
+
+}
+
+50%{
+
+    transform:rotate(-18deg) translateY(-6px);
+
+}
+
+}
+/*==================================
+PAGE FOOTER
+==================================*/
+
+.pageFooter{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:15px;
+
+    padding-top:12px;
+
+    border-top:1px dashed rgba(0,0,0,.15);
+
+    font-size:.9rem;
+
+    color:#777;
+
+}
+
+.pageDate{
+
+    font-family:"Caveat",cursive;
+
+    font-size:1.3rem;
+
+}
+
+#pageNumber{
+
+    font-weight:600;
+
+}
+/*==================================
+LOVE TIMER
+==================================*/
+
+#loveTimer{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    width:220px;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    color:white;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.35);
+
+    z-index:999;
+
+    transition:.35s;
+
+}
+
+#loveTimer:hover{
+
+    transform:translateY(-4px);
+
+}
+
+#loveTimer h3{
+
+    text-align:center;
+
+    margin-bottom:12px;
+
+    font-family:"Caveat",cursive;
+
+    font-size:2rem;
+
+}
+
+#timerText{
+
+    line-height:1.8;
+
+    text-align:center;
+
+    font-size:.95rem;
+
+}
+.timerLabel{
+
+    opacity:.8;
+    margin-bottom:8px;
+    font-size:.95rem;
+
+}
+
+.timerValue{
+
+    font-size:3rem;
+    font-weight:700;
+    line-height:1;
+
+}
+
+.timerUnit{
+
+    font-size:1.1rem;
+    margin-bottom:15px;
+    opacity:.9;
+
+}
+
+.timerRow{
+
+    display:flex;
+    justify-content:space-between;
+    margin:18px 0;
+
+}
+
+.timerRow div{
+
+    flex:1;
+    text-align:center;
+
+}
+
+.timerRow span{
+
+    display:block;
+    font-size:1.5rem;
+    font-weight:600;
+
+}
+
+.timerRow small{
+
+    opacity:.7;
+
+}
+
+.timerSince{
+
+    margin-top:15px;
+    padding-top:12px;
+    border-top:1px solid rgba(255,255,255,.15);
+
+    font-size:.8rem;
+    opacity:.75;
+
+}
+/*==================================
+PAGE DECORATIONS
+==================================*/
+
+#pageDecorations{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+}
+
+.decor{
+
+    position:absolute;
+
+    font-size:2rem;
+
+    opacity:.28;
+
+    user-select:none;
+
+    animation:floatDecor 6s ease-in-out infinite;
+
+}
+@keyframes floatDecor{
+
+    0%{
+
+        transform:translateY(0px) rotate(0deg);
+
+    }
+
+    50%{
+
+        transform:translateY(-5px) rotate(4deg);
+
+    }
+
+    100%{
+
+        transform:translateY(0px) rotate(0deg);
+
+    }
+
+}
